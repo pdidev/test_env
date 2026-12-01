@@ -7,4 +7,4 @@ BASE_MPILIBS="py-mpi4py veloc"
 # libraries that are optional because embedded in PDI
 OPT_LIBS="paraconf py-pybind11 spdlog"
 # libraries that depend on MPI & are optional because embedded in PDI
-OPT_MPILIBS="hdf5 +subfiling netcdf-c"
+OPT_MPILIBS="hdf5+subfiling netcdf-c"
