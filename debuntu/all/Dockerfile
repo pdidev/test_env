@@ -188,7 +188,6 @@ USER ci:ci
 WORKDIR ${HOME}
 
 
-
 # stage : PDI download for tests
 FROM alpine/git AS pdidl
 
