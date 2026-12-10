@@ -38,13 +38,14 @@ RUN find -L ${SPACK_INSTALL} -type f -exec file -i '{}' '+' \
 ARG COMPILER
 ARG MPI
 ARG LIBS
+ARG VERSION
 
 # Start our init script with some info about the image version
 COPY <<EOCOPY /bin/bash_run
 #!/bin/bash
 . /usr/share/modules/init/bash
 MODULEPATH=${SPACK_MODULES}
-export PDI_SYSTEM=spack
+export PDI_SYSTEM=spack-${VERSION}
 export PDI_COMPILER=${COMPILER}
 export PDI_MPI=${MPI}
 EOCOPY
