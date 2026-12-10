@@ -38,6 +38,7 @@ RUN find -L ${SPACK_INSTALL} -type f -exec file -i '{}' '+' \
 ARG COMPILER
 ARG MPI
 ARG LIBS
+ARG VERSION
 
 # Start our init script with some info about the image version
 COPY <<EOCOPY /bin/bash_run
