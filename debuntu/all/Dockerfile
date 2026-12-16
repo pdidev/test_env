@@ -125,7 +125,7 @@ if [ "${rejected_cmake_version}" = "${CMAKE_MINIMAL_VERSION_FOR_CATALYST}" ]; th
     cmake_exec=cmake
 else
     curl -LfsSo cmake-bin.tar.gz "https://github.com/Kitware/CMake/releases/download/v"${CMAKE_MINIMAL_VERSION_FOR_CATALYST}"/cmake-"${CMAKE_MINIMAL_VERSION_FOR_CATALYST}"-linux-x86_64.tar.gz" \
-    && echo 69b55523145b2e619f637e7766c413cb1b7de1f06269ea1eab4a655d59847d59  cmake-bin.tar.gz" | sha256sum --check --quiet
+    && echo "69b55523145b2e619f637e7766c413cb1b7de1f06269ea1eab4a655d59847d59  cmake-bin.tar.gz" | sha256sum --check --quiet
     tar -xf cmake-bin.tar.gz
     cmake_exec=${HOME}/cmake-${CMAKE_MINIMAL_VERSION_FOR_CATALYST}-linux-x86_64/bin/cmake
 fi
@@ -180,6 +180,7 @@ ENV HDF5_DIR=/usr/lib/x86_64-linux-gnu/cmake/hdf5_${MPI}
 ENV HOME=/home/ci
 USER ci:ci
 WORKDIR ${HOME}
+
 
 
 # stage : PDI download for tests
