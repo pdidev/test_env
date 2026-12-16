@@ -100,10 +100,6 @@ RUN mkdir -p /opt/veloc \
 # stage : catalyst builder
 FROM pre_main AS builder_catalyst
 
-ARG CATALYST_VERSION
-ARG CMAKE_MINIMAL_VERSION_FOR_CATALYST
-ARG EXPECTED_CMAKE_SHA256
-
 RUN mkdir -p /opt
 ENV HOME=/opt
 WORKDIR ${HOME}
@@ -122,18 +118,19 @@ RUN set -ex \
 
 RUN <<EORUN
 set -ex
+CMAKE_MINIMAL_VERSION_FOR_CATALYST=3.26.0
 rejected_cmake_version="$(printf "%s\n" "$(cmake --version | head -1 | cut -f3 -d" ")" "$CMAKE_MINIMAL_VERSION_FOR_CATALYST" | sort -V | head -1)"
 
 if [ "${rejected_cmake_version}" = "${CMAKE_MINIMAL_VERSION_FOR_CATALYST}" ]; then
     cmake_exec=cmake
 else
     curl -LfsSo cmake-bin.tar.gz "https://github.com/Kitware/CMake/releases/download/v"${CMAKE_MINIMAL_VERSION_FOR_CATALYST}"/cmake-"${CMAKE_MINIMAL_VERSION_FOR_CATALYST}"-linux-x86_64.tar.gz" \
-    && echo "${EXPECTED_CMAKE_SHA256}  cmake-bin.tar.gz" | sha256sum --check --quiet
+    && echo 69b55523145b2e619f637e7766c413cb1b7de1f06269ea1eab4a655d59847d59  cmake-bin.tar.gz" | sha256sum --check --quiet
     tar -xf cmake-bin.tar.gz
     cmake_exec=${HOME}/cmake-${CMAKE_MINIMAL_VERSION_FOR_CATALYST}-linux-x86_64/bin/cmake
 fi
 
-git clone --branch v${CATALYST_VERSION}.0 \
+git clone --branch v2.0.0 \
         --single-branch \
         --depth 1 \
         --recurse-submodules \
@@ -161,7 +158,6 @@ ARG MPI
 
 # add Catalyst
 COPY --from=builder_catalyst /opt/catalyst /opt/catalyst
-#ENV catalyst_DIR=/opt/catalyst/lib/cmake/catalyst-${CATALYST_VERSION}
 ENV catalyst_ROOT=/opt/catalyst/
 RUN echo "/opt/catalyst/lib" > /etc/ld.so.conf.d/image_catalyst.conf \
 && ldconfig
