@@ -151,7 +151,6 @@ EORUN
 
 # stage : pre_main image with VeloC and Catalyst
 FROM pre_main AS main
-
 ARG DISTRO
 ARG DISTRO_VERSION
 ARG MPI
