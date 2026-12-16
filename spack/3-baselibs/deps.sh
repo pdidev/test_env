@@ -6,7 +6,7 @@ BASE_LIBS="py-numpy py-pyyaml python"
 #TODO: spack < 0.22 does not bundle libcatalyst 2.0 required by our plugin, switch back to a single line when we move above it
 if ( spack --version | grep -qs '^1\.' )
 then
-  BASE_MPILIBS="py-mpi4py veloc libcatalyst+mpi^conduit~fortran~hdf5"
+  BASE_MPILIBS="py-mpi4py veloc libcatalyst+mpi^conduit~fortran~hdf5~parmetis"
 else
   BASE_MPILIBS="py-mpi4py veloc"
 fi
