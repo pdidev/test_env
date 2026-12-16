@@ -185,8 +185,7 @@ WORKDIR ${HOME}
 # stage : PDI download for tests
 FROM alpine/git AS pdidl
 
-#RUN git -C /root clone --recurse-submodules https://github.com/pdidev/pdi.git /root/pdi
-RUN git -C /root clone -b catalyst-plugin --recurse-submodules https://github.com/francois-kitware/pdi /root/pdi
+RUN git -C /root clone --recurse-submodules https://github.com/pdidev/pdi.git /root/pdi
 
 
 # stage : test 
