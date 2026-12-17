@@ -44,12 +44,12 @@ COPY <<EOCOPY /bin/bash_run
 #!/bin/bash
 . /usr/share/modules/init/bash
 MODULEPATH=${SPACK_MODULES}
-export PDI_SYSTEM=spack
 export PDI_COMPILER=${COMPILER}
 export PDI_MPI=${MPI}
 EOCOPY
 RUN <<EORUN
 set -e
+echo "export PDI_SYSTEM=spack-$(spack --version | awk '{print $1}')" >> /bin/bash_run
 if [[ "xopenmpi" = "x${MPI}" ]]
 then
   echo 'export OMPI_MCA_rmaps_base_oversubscribe=1' >> /bin/bash_run
