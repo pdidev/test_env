@@ -25,6 +25,7 @@ ARG SPACK_INSTALL_ARGS="--show-log-on-error --fail-fast"
 # Add the optional libraries to our environment and install it
 RUN . deps.sh && spack -e pdienv add -l libs    ${OPT_LIBS}
 #TODO: introduced to handle a missing variant in spack<0.22, remove when our minimum requirement goes at or above that
+RUN <<EORUN
 set -e
 . deps.sh
 if ( spack --version | grep -qs '^1\.' )
