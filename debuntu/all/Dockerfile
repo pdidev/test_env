@@ -149,11 +149,50 @@ ${cmake_exec} --install ${HOME}/catalyst_clone/build
 EORUN
 
 
-# stage : pre_main image with VeloC and Catalyst
+# stage : kokkos builder
+FROM pre_main AS builder_kokkos
+
+ARG KOKKOS_VERSION=5.3.1
+
+RUN set -ex \
+&& export DEBIAN_FRONTEND=noninteractive \
+&& apt-get update -y \
+&& apt-get install -y --no-install-recommends \
+        ca-certificates \
+        git \
+        ninja-build \
+&& rm -rf /var/lib/apt/lists/*
+
+RUN set -ex \
+&& git clone --branch ${KOKKOS_VERSION} --single-branch --depth 1 \
+        https://github.com/kokkos/kokkos.git /opt/src/kokkos \
+&& cmake -GNinja \
+        -S /opt/src/kokkos -B /opt/src/kokkos/build \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_CXX_STANDARD=20 \
+        -DCMAKE_CXX_EXTENSIONS=OFF \
+        -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+        -DKokkos_ENABLE_SERIAL=ON \
+        -DKokkos_ENABLE_OPENMP=ON \
+        -DKokkos_ENABLE_TESTS=OFF \
+        -DKokkos_ENABLE_EXAMPLES=OFF \
+        -DKokkos_ENABLE_DEPRECATED_CODE_4=OFF \
+        -DCMAKE_INSTALL_PREFIX=/opt/kokkos \
+&& cmake --build /opt/src/kokkos/build \
+&& cmake --install /opt/src/kokkos/build
+
+
+# stage : pre_main image with VeloC, Catalyst and Kokkos
 FROM pre_main AS main
 ARG DISTRO
 ARG DISTRO_VERSION
 ARG MPI
+
+# add Kokkos
+COPY --from=builder_kokkos /opt/kokkos /opt/kokkos
+ENV Kokkos_ROOT=/opt/kokkos
+# Kokkos warns when its OpenMP threads are not bound, they should not be in tests
+ENV OMP_PROC_BIND=false
 
 # add Catalyst
 COPY --from=builder_catalyst /opt/catalyst /opt/catalyst
